@@ -290,6 +290,12 @@ a.pub-title:hover {
     margin-top: 20px;
 }
 
+.project p.project-note {
+    font-size: 16px;
+    color: var(--muted-color);
+    margin: 16px 0 0;
+}
+
 @media screen and (max-width: 600px) {
     .container {
         padding: 24px 16px 32px;

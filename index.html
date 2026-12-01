@@ -38,6 +38,7 @@
             <div class="tabs" role="tablist" aria-label="Sections">
                 <button class="tab" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="true" data-tab="about">About</button>
                 <button class="tab" role="tab" id="tab-portfolio" aria-controls="panel-portfolio" aria-selected="false" tabindex="-1" data-tab="portfolio">Portfolio</button>
+                <button class="tab" role="tab" id="tab-art" aria-controls="panel-art" aria-selected="false" tabindex="-1" data-tab="art">Art</button>
             </div>
         </div>
     </header>
@@ -105,6 +106,25 @@
                     </ul>
                 </div>
             </article>
+        </div>
+    </div>
+
+    <div class="tab-panel" role="tabpanel" id="panel-art" aria-labelledby="tab-art" hidden>
+        <div class="container portfolio">
+            <article class="project">
+                <a class="project-shot" href="https://marcellobarylli.github.io/ParaLLang/" target="_blank" rel="noopener noreferrer">
+                    <img src="https://marcellobarylli.github.io/ParaLLang/trailer/parallang-trailer.gif" width="640" height="360" loading="lazy" alt="The ParaLLang trailer: a flock of lilac boids flies over a jungle at sunset; the camera arcs round Angkor Wat's west front and moat at golden hour; on the map a web of paths appears, the journey is traced and the land under it sinks into a lake ringed by mushrooms; a black hole opens on the road and a follower of the void climbs out, speaking Italian and English, its sentences and their translations in matching colours; another follower says &quot;Seguimi&quot; (follow me), goes down its hole and the camera follows it into the dark; the title ParaLLang fades in.">
+                </a>
+                <div class="project-body">
+                    <h2>ParaLLang</h2>
+                    <p class="project-lede">ParaLLang. This is a story about a world that is written down, where every word you translate is a spell and every spell is a stitch, sewing two worlds a little closer together. Walk far enough and the land behind you begins to sink, and polite figures in mushroom caps climb out of the ground to thank you for it.</p>
+                    <p>Learn a new language by setting out on a journey and speaking to the characters of this world.</p>
+                    <ul class="project-links">
+                        <li><a href="https://marcellobarylli.github.io/ParaLLang/" target="_blank" rel="noopener noreferrer">Play the game</a></li>
+                    </ul>
+                    <p class="project-note">© 2026 Marcello Barylli. All rights reserved. You are welcome to play ParaLLang and share it; it may not be copied, modified or used commercially.</p>
+                </div>
+            </article>
 
             <article class="project">
                 <a class="project-shot" href="https://marcellobarylli.github.io/DJ_Graphyla/" target="_blank" rel="noopener noreferrer">
@@ -114,6 +134,7 @@
                     <h2>GraphJane</h2>
                     <p class="project-lede"><a href="https://obsidian.md/" target="_blank" rel="noopener noreferrer">Obsidian</a> for DJs. Every song is a node and every transition you have found to work is a directed edge, storing where to mix out, where to mix in and the tempo of both tracks. A DJ set is a walk through that graph.</p>
                     <p>Most DJs keep this knowledge in their heads or in scattered notes. GraphJane turns it into a map you can build on: log a new mix in one card, see every way out of the song that is playing, plan sets with their tempo curve, and follow a bar clock that counts down to the next mix during the gig. It installs on a phone, works offline, and keeps separate crates per genre, like Obsidian vaults.</p>
+                    <p>Made in collaboration with <a href="https://kat-ko.github.io/" target="_blank" rel="noopener noreferrer">Kathrin Korte</a>.</p>
                     <ul class="project-links">
                         <li><a href="https://marcellobarylli.github.io/DJ_Graphyla/" target="_blank" rel="noopener noreferrer">Open the app</a></li>
                         <li><a href="https://github.com/marcellobarylli/DJ_Graphyla" target="_blank" rel="noopener noreferrer">Source on GitHub</a></li>
@@ -162,8 +183,9 @@
                 showTab(next.dataset.tab);
             });
         });
-        window.addEventListener('hashchange', () => showTab(location.hash === '#portfolio' ? 'portfolio' : 'about', false));
-        showTab(location.hash === '#portfolio' ? 'portfolio' : 'about', false);
+        const tabFromHash = () => tabs.some(t => '#' + t.dataset.tab === location.hash) ? location.hash.slice(1) : 'about';
+        window.addEventListener('hashchange', () => showTab(tabFromHash(), false));
+        showTab(tabFromHash(), false);
     </script>
 </body>
 </html>
