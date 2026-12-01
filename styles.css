@@ -262,7 +262,8 @@ a.pub-title:hover {
 .project-demo .sodc-chart-canvas { height: 90px !important; }
 .project-demo .sodc-controls { margin: 0.4em 0; }
 
-.project-shot img {
+.project-shot img,
+.project-shot video {
     display: block;
     width: 100%;
     height: auto;

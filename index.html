@@ -113,7 +113,10 @@
         <div class="container portfolio">
             <article class="project">
                 <a class="project-shot" href="https://marcellobarylli.github.io/ParaLLang/" target="_blank" rel="noopener noreferrer">
-                    <img src="https://marcellobarylli.github.io/ParaLLang/trailer/parallang-trailer.gif?v=2" width="640" height="360" loading="lazy" alt="The ParaLLang trailer: a flock of lilac boids flies over a jungle at sunset; the camera arcs round Angkor Wat&#x27;s west front and moat at golden hour; on the map a web of paths appears, the journey is traced and the land under it sinks into a lake ringed by mushrooms; a black hole opens on the road and a follower of the void climbs out and speaks, half in Italian and half in English, and its translation appears one word at a time, each Italian sentence taking the colour of its English one as the words arrive; another follower&#x27;s line appears word by word in both languages at once, ending &quot;Seguimi&quot; (follow me); it goes down its hole and the camera follows it into the dark; the title ParaLLang fades in.">
+                    <video id="parallang-trailer" loop muted playsinline preload="none" width="960" height="540" poster="https://marcellobarylli.github.io/ParaLLang/trailer/parallang-trailer-poster.jpg" aria-label="The ParaLLang trailer: the sun sets over a jungle canopy; from the ground, a flock of boids crosses the sky with a hunter on its tail; the camera arcs round Angkor Wat&#x27;s west front and moat at golden hour; on the map a web of paths appears, the journey is traced and the land under it sinks into a lake ringed by mushrooms; a black hole opens on the road and a follower of the void climbs out and greets you in Spanish, its English translation appearing word by word as each Spanish sentence takes the matching colour; another follower&#x27;s line appears one word at a time in Spanish and English together, ending &quot;Sígueme&quot; (follow me); it goes down its hole, the camera follows it into the dark, and the name ParaLLang comes up among the falling spores.">
+                        <source src="https://marcellobarylli.github.io/ParaLLang/trailer/parallang-trailer.mp4?v=3" type="video/mp4">
+                        <img src="https://marcellobarylli.github.io/ParaLLang/trailer/parallang-trailer.gif?v=3" width="640" height="360" loading="lazy" alt="The ParaLLang trailer: the sun sets over a jungle canopy; from the ground, a flock of boids crosses the sky with a hunter on its tail; the camera arcs round Angkor Wat&#x27;s west front and moat at golden hour; on the map a web of paths appears, the journey is traced and the land under it sinks into a lake ringed by mushrooms; a black hole opens on the road and a follower of the void climbs out and greets you in Spanish, its English translation appearing word by word as each Spanish sentence takes the matching colour; another follower&#x27;s line appears one word at a time in Spanish and English together, ending &quot;Sígueme&quot; (follow me); it goes down its hole, the camera follows it into the dark, and the name ParaLLang comes up among the falling spores.">
+                    </video>
                 </a>
                 <div class="project-body">
                     <h2>ParaLLang</h2>
@@ -155,6 +158,9 @@
             });
             if (updateHash) history.replaceState(null, '', name === 'about' ? location.pathname : '#' + name);
             if (name === 'portfolio') loadCircuitsDemo();
+            // The trailer plays only while the Art tab is open, so other tabs don't download it
+            const trailer = document.getElementById('parallang-trailer');
+            if (name === 'art') trailer.play().catch(() => {}); else trailer.pause();
         }
 
         // --- Self-Organising Digital Circuits demo ---
