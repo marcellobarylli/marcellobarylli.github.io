@@ -286,6 +286,10 @@ a.pub-title:hover {
     font-size: 21px;
 }
 
+.project .project-lede-plain {
+    font-style: normal;
+}
+
 .project-links {
     margin-top: 20px;
 }
