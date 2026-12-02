@@ -295,6 +295,10 @@ a.pub-title:hover {
     margin-top: 20px;
 }
 
+.project .project-links + p {
+    margin-top: 20px;
+}
+
 .project p.project-note {
     font-size: 16px;
     color: var(--muted-color);
