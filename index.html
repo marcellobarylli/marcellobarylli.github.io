@@ -38,7 +38,6 @@
             <div class="tabs" role="tablist" aria-label="Sections">
                 <button class="tab" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="true" data-tab="about">About</button>
                 <button class="tab" role="tab" id="tab-portfolio" aria-controls="panel-portfolio" aria-selected="false" tabindex="-1" data-tab="portfolio">Portfolio</button>
-                <button class="tab" role="tab" id="tab-art" aria-controls="panel-art" aria-selected="false" tabindex="-1" data-tab="art">Art</button>
             </div>
         </div>
     </header>
@@ -122,45 +121,6 @@
         </div>
     </div>
 
-    <div class="tab-panel" role="tabpanel" id="panel-art" aria-labelledby="tab-art" hidden>
-        <div class="container portfolio">
-            <article class="project">
-                <a class="project-shot" href="https://marcellobarylli.github.io/ParaLLang/" target="_blank" rel="noopener noreferrer">
-                    <video id="game-trailer" loop muted playsinline preload="none" width="960" height="540" poster="https://marcellobarylli.github.io/ParaLLang/trailer/inkspore-trailer-poster.jpg" aria-label="The Inkspore trailer: the sun sets over a jungle canopy; from the ground, a flock of 25 boids crosses the sunset sky with a red tetrahedron, a hunter, closing in on it; a follower of the void greets you in Spanish, its English translation appearing word by word as each Spanish sentence takes the matching colour; the camera arcs round Angkor Wat&#x27;s west front and moat at golden hour; on the map a web of paths appears, the journey is traced and the land under it sinks into a lake ringed by mushrooms; a black hole opens on the road and a follower climbs out; its line appears one word at a time in Spanish and English together, ending &quot;Sígueme&quot; (follow me); it goes down its hole, the camera follows it into the dark, and the name INKSPORE comes up among the falling spores.">
-                        <source src="https://marcellobarylli.github.io/ParaLLang/trailer/inkspore-trailer.mp4?v=5" type="video/mp4">
-                        <img src="https://marcellobarylli.github.io/ParaLLang/trailer/inkspore-trailer.gif?v=5" width="640" height="360" loading="lazy" alt="The Inkspore trailer: the sun sets over a jungle canopy; from the ground, a flock of 25 boids crosses the sunset sky with a red tetrahedron, a hunter, closing in on it; a follower of the void greets you in Spanish, its English translation appearing word by word as each Spanish sentence takes the matching colour; the camera arcs round Angkor Wat&#x27;s west front and moat at golden hour; on the map a web of paths appears, the journey is traced and the land under it sinks into a lake ringed by mushrooms; a black hole opens on the road and a follower climbs out; its line appears one word at a time in Spanish and English together, ending &quot;Sígueme&quot; (follow me); it goes down its hole, the camera follows it into the dark, and the name INKSPORE comes up among the falling spores.">
-                    </video>
-                </a>
-                <div class="project-body">
-                    <h2>Inkspore</h2>
-                    <p class="project-lede project-lede-plain">Inkspore is a world written in words. Learn a new language by talking to those who live there, and pull at the threads of the Stitching.</p>
-                    <ul class="project-links">
-                        <li><a href="https://marcellobarylli.github.io/ParaLLang/" target="_blank" rel="noopener noreferrer">Play the game</a></li>
-                    </ul>
-                    <!-- Hidden for now: Even after game design is absorbed by <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html" target="_blank" rel="noopener noreferrer">the bitter lesson</a> in a post-AGI world, the value of human creativity will remain. This project is an exercise in creative writing, as the world, characters and story are still made by me. -->
-                    <p>If you are into creative writing or would like to contribute to Inkspore in another way, feel free to reach out.</p>
-                    <p class="project-note">© 2026 Marcello Barylli. All rights reserved. You are welcome to play Inkspore and share it; it may not be copied, modified or used commercially.</p>
-                </div>
-            </article>
-
-            <article class="project">
-                <a class="project-shot" href="https://marcellobarylli.github.io/DJ_Graphyla/" target="_blank" rel="noopener noreferrer">
-                    <img src="portfolio/graphjane-y2k-set.jpg" width="2164" height="900" loading="lazy" alt="GraphJane in its Y2K Futurism look on desktop. Left: a DJ set with its tempo curve rising from 122 to 127 BPM, the first transition's mix points, and two chrome DJ figures either side of the page. Right: the song graph with the same set drawn over it as a numbered amber walk.">
-                </a>
-                <div class="project-body">
-                    <h2>GraphJane</h2>
-                    <p class="project-lede"><a href="https://obsidian.md/" target="_blank" rel="noopener noreferrer">Obsidian</a> for DJs. Every song is a node and every transition you have found to work is a directed edge, storing where to mix out, where to mix in and the tempo of both tracks. A DJ set is a walk through that graph.</p>
-                    <p>Most DJs keep this knowledge in their heads or in scattered notes. GraphJane turns it into a map you can build on: log a new mix in one card, see every way out of the song that is playing, plan sets with their tempo curve, and follow a bar clock that counts down to the next mix during the gig. It installs on a phone, works offline, and keeps separate crates per genre, like Obsidian vaults.</p>
-                    <p>Made in collaboration with <a href="https://kat-ko.github.io/" target="_blank" rel="noopener noreferrer">Kathrin Korte</a>.</p>
-                    <ul class="project-links">
-                        <li><a href="https://marcellobarylli.github.io/DJ_Graphyla/" target="_blank" rel="noopener noreferrer">Open the app</a></li>
-                        <li><a href="https://github.com/marcellobarylli/DJ_Graphyla" target="_blank" rel="noopener noreferrer">Source on GitHub</a></li>
-                    </ul>
-                </div>
-            </article>
-        </div>
-    </div>
-
     <script>
         // --- Tabs ---
         const tabs = Array.from(document.querySelectorAll('.tab'));
@@ -173,9 +133,6 @@
             });
             if (updateHash) history.replaceState(null, '', name === 'about' ? location.pathname : '#' + name);
             if (name === 'portfolio') loadCircuitsDemo();
-            // The trailer plays only while the Art tab is open, so other tabs don't download it
-            const trailer = document.getElementById('game-trailer');
-            if (name === 'art') trailer.play().catch(() => {}); else trailer.pause();
         }
 
         // --- Self-Organising Digital Circuits demo ---
